@@ -1,23 +1,34 @@
-# secretos / credenciales
+# =========================
+# Home Lab Infra (public repo)
+# =========================
+
+# Secrets / credentials
 .env
 .env.*
 *.env
 !.env.example
 !.env.template
 
-# llaves / tokens
+**/*secret*
+**/*token*
+**/*password*
 **/*.key
 **/*.pem
 **/*.p12
+**/*.pfx
 **/id_rsa
 **/id_ed25519
 **/.ssh/**
+**/acme.json
 
-# logs / temporales
+# Logs / temp / editor
 *.log
 logs/
+**/logs/
 tmp/
+**/tmp/
 .cache/
+**/.cache/
 *.swp
 *.swo
 *~
@@ -26,20 +37,35 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Docker state / datos
-/var/lib/docker/
+# Docker internal state (never)
+# (these paths should not exist inside repo, but we block them anyway)
+var/lib/docker/
+**/var/lib/docker/
 volumes/
+**/volumes/
 data/
 **/data/
 
-# Tu stack sensible
-/stack/msmtprc
-/stack/backrest/data/
-/stack/backrest/cache/
-/stack/backrest/config/
-/stack/config/
-/stack/database/
+# Backrest state (do not publish)
+stack/backrest/data/
+stack/backrest/cache/
+stack/backrest/config/
 
-# excluir bot discord
+# Filebrowser state (do not publish)
+stack/config/
+stack/database/
+
+# Do not publish msmtp real credentials file
+stack/msmtprc
+
+# Exclude any discord bot remnants
 discord-bot/
 **/discord-bot/
+bot-discord/
+**/bot-discord/
+
+# Backups / restic repos
+backups/
+**/backups/
+restic-repo/
+**/restic-repo/
